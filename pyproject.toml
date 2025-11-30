@@ -1,0 +1,83 @@
+[project]
+name = "fastapi-domain"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Your Name",email = "you@example.com"}
+]
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi (>=0.122.0,<0.123.0)",
+    "uvicorn (>=0.38.0,<0.39.0)",
+    "pydantic (>=2.12.5,<3.0.0)"
+]
+packages = [
+    { include = "myapp", from = "src" }
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "ruff (>=0.14.7,<0.15.0)",
+    "mypy (>=1.19.0,<2.0.0)"
+]
+
+
+# =========================================================
+# ruffの設定（フォーマッター + 静的コード解析）
+# =========================================================
+[tool.ruff]
+# Pythonのバージョン指定
+target-version = "py314"
+
+# チェック対象外のディレクトリ
+exclude = [
+    ".venv",
+    ".mypy_cache",
+    ".ruff_cache",
+]
+
+# ==========
+# lint設定
+# ==========
+lint.select = [
+    "E",   # Pycodestyle エラー
+    "F",   # Pyflakes
+    "B",   # bugbear（バグ検出）
+    "I",   # isort（import整理）
+    "UP",  # pyupgrade（最新構文）
+]
+
+# =========================================================
+# mypyの設定（型チェック）
+# =========================================================
+[tool.mypy]
+# Pythonのバージョン指定
+python_version = "3.14"
+
+# 厳密モードの有効化
+strict = true
+
+# 追加の表示設定
+warn_unused_configs = true  # 無効な設定や使われていない設定を警告として表示
+warn_unreachable = true     # 到達不可能コードを警告
+show_error_context = true   # エラー発生箇所の前後コンテキストを表示
+show_column_numbers = true  # エラー箇所の列番号を表示
+
+# Pydantic v2の設定
+plugins = ["pydantic.mypy"]
+
+# チェック対象外のディレクトリ
+exclude = [
+    ".mypy_cache",
+    ".ruff_cache",
+    ".venv",
+]
+
+# 外部ライブラリは無視 
+ignore_missing_imports = true
