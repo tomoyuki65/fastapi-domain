@@ -74,9 +74,9 @@ plugins = ["pydantic.mypy"]
 
 # チェック対象外のディレクトリ
 exclude = [
+    ".venv",
     ".mypy_cache",
     ".ruff_cache",
-    ".venv",
 ]
 
 # 外部ライブラリは無視 
