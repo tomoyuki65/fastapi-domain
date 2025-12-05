@@ -3,4 +3,4 @@
 .venv/
 .mypy_cache/
 .ruff_cache/
-src/myapp/__pycache__/
+__pycache__/

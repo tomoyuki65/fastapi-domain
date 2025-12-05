@@ -4,12 +4,14 @@ services:
     build:
       context: .
       dockerfile: ./deploy/docker/local/py/Dockerfile
-    command: poetry run uvicorn src.myapp.main:app --reload --host 0.0.0.0 --port 9004
+    command: poetry run uvicorn myapp.main:app --app-dir src --reload --host 0.0.0.0 --port 9004
     volumes:
       - ./pyproject.toml:/py/pyproject.toml
       - ./poetry.lock:/py/poetry.lock
       - ./src:/py/src
     ports:
       - "9004:9004"
+    env_file:
+      - .env
     tty: true
     stdin_open: true
