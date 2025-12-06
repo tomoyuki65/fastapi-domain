@@ -2,6 +2,7 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 
 from myapp.infrastructure.logger import get_logger, init_logging
@@ -9,6 +10,7 @@ from myapp.presentation.exception import (
     DatabaseError,
     db_error_exception_handler,
     general_exception_handler,
+    request_validation_error_handler,
     valid_error_exception_handler,
 )
 from myapp.presentation.middleware import RequestMiddleware
@@ -85,6 +87,7 @@ app.add_middleware(RequestMiddleware)
 ###################
 # 例外ハンドラー設定
 ###################
+app.add_exception_handler(RequestValidationError, request_validation_error_handler)
 app.add_exception_handler(DatabaseError, db_error_exception_handler)
 app.add_exception_handler(ValueError, valid_error_exception_handler)
 app.add_exception_handler(Exception, general_exception_handler)

@@ -5,6 +5,7 @@ from starlette.requests import Request
 from starlette.responses import Response
 
 from myapp.application.context import request_id
+from myapp.infrastructure.logger import get_logger
 
 
 class RequestMiddleware(BaseHTTPMiddleware):
@@ -20,5 +21,9 @@ class RequestMiddleware(BaseHTTPMiddleware):
         # レスポンスヘッダーにX-Request-IDを設定
         response = await call_next(request)
         response.headers["X-Request-ID"] = new_uuid
+
+        # リクエスト開始ログ出力
+        logger = get_logger()
+        logger.info("start request !!")
 
         return response

@@ -1,3 +1,6 @@
 .DS_Store
+.env
 .venv/
-src/myapp/__pycache__/
+.mypy_cache/
+.ruff_cache/
+__pycache__/
